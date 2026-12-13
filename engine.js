@@ -70,6 +70,16 @@ function loadCase(id){
 }
 
 /* ---------- ארכיון ---------- */
+/* ערכות הדפסה זמינות: מספר עמודים */
+const PRINTS={match:{pages:33,mb:1.1},leak:{pages:36,mb:0.8},escape:{pages:35,mb:0.8},diamond:{pages:34,mb:0.7},live:{pages:36,mb:0.7}};
+function printDlg(id){
+  const c=CASES.find(x=>x.id===id),p=PRINTS[id];
+  dlg.innerHTML=`<article class="paper"><button class="x" data-close>סגירה</button><div class="hd"><div><div class="meta">תיק ${c.no} · ערכת הדפסה</div><h2>${c.title}: לשחק על נייר</h2></div><span class="stamp">PDF</span></div>
+  <p>חוברת של ${p.pages} עמודי A4: תדריך, לוח חשודים, שלוש מעטפות עם דפי שער, דף טיוטה, רמזים, מפתח קודים וסיכום מוצפן. אפשר לשחק לבד או בקבוצה, בלי מנחה.</p>
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0"><a class="btn pri" href="pdf/${id}.pdf" download="תיק ${c.no} ${c.title} - ערכת הדפסה.pdf">הורדת החוברת (${p.mb}MB)</a><a class="btn" href="pdf/${id}-sheet.pdf" download="תיק ${c.no} - דף טיוטה.pdf">דף טיוטה בלבד</a></p>
+  <p class="tip">הדפיסו דף טיוטה לכל שחקן. מי שמסדר את הדפים עוצר בדף "עצרו" ולא מסתכל על מה שאחריו. בסוף בודקים את הפתרון במפתח הקודים או באתר.</p></article>`;
+  dlg.showModal();sfx('paper');
+}
 function lobby(){
   if(location.hash.startsWith('#check'))history.replaceState(null,'',location.pathname+location.search);
   G.cur=null;save();show('lobby');
@@ -80,7 +90,7 @@ function lobby(){
      <div class="fb"><div class="fno">תיק ${c.no} · ${c.genre}</div><h2>${c.title}</h2>
      <div class="diff" aria-label="רמת קושי: ${DIFF[c.diff]}">${[1,2,3].map(n=>`<i class="${n<=c.diff?'on':''}"></i>`).join('')}<span>${DIFF[c.diff]}</span></div>
      <p>${c.blurb}</p><div class="fst">${st}</div>${s&&!s.result?`<div class="prog" aria-label="התקדמות"><i style="width:${Math.round(100*(s.read.length+s.ins.length)/(c.docs.length+c.ins.length))}%"></i></div>`:''}
-     <div class="fact">${s?`<button class="pri" data-open="${c.id}">${s.result?'לצפות בסגירה':'המשך חקירה'}</button><button data-restart="${c.id}">פתיחה מחדש</button>`:`<button class="pri" data-open="${c.id}">פתיחת התיק</button>`}</div></div></article>`}).join('');
+     <div class="fact">${s?`<button class="pri" data-open="${c.id}">${s.result?'לצפות בסגירה':'המשך חקירה'}</button><button data-restart="${c.id}">פתיחה מחדש</button>`:`<button class="pri" data-open="${c.id}">פתיחת התיק</button>`}${PRINTS[c.id]?`<button data-print="${c.id}">להדפסה</button>`:''}</div></div></article>`}).join('');
 }
 function chooseMode(id){
   const c=CASES.find(x=>x.id===id);
@@ -284,6 +294,7 @@ document.addEventListener('click',e=>{
   if(t.id==='nextQ'){nextQ();return}
   if(t.id==='allQ'){showAll();return}
   if(ds.tab){S.tab=ds.tab;save();render();window.scrollTo({top:0});return}
+  if(ds.print){printDlg(ds.print);return}
   if(ds.doc){openDoc(ds.doc);return}
   if(ds.gate){gate(+ds.gate);return}
   if(ds.ans){const [n,i]=ds.ans.split(':').map(Number);if(C.gates[n].a===i)unlock(n);else{sfx('buzz');spend(60);$('#gmsg').textContent='לא נכון. איבדת שעה. חזור למסמכים, או נסה שוב.'}return}
