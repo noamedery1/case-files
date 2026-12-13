@@ -97,3 +97,10 @@ keyRows.sort((a,b)=>a[0]-b[0]);
 
 return {S,W,Hw,UNLOCK,gateCodes,keyRows,sums};
 };
+
+/* גימטריה: שם → מספרים לפי אותיות, לפענוח רק אחרי ההכרעה */
+window.GEM={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ך':20,'ל':30,'מ':40,'ם':40,'נ':50,'ן':50,'ס':60,'ע':70,'פ':80,'ף':80,'צ':90,'ץ':90,'ק':100,'ר':200,'ש':300,'ת':400};
+window.gem=name=>name.split(/\s+/).map(w=>[...w].filter(ch=>GEM[ch]).map(ch=>GEM[ch]).join(' · ')).filter(Boolean).join('  /  ');
+/* מסתיר את שם האשם בטקסט: שם מלא, שם פרטי ושם משפחה הופכים ל-X */
+window.anon=(C,html)=>{const p=C.people.find(x=>x.id===C.sol.who);const parts=p.name.replace(/^רפ״ק\s+/,'').split(/\s+/);
+  let s=html.split(p.name).join('X');for(const w of parts.filter(w=>w.length>2))s=s.replace(new RegExp(`(^|[^\\u0590-\\u05FF])([ובלמשהכ]{0,2})${w}(?![\\u0590-\\u05FF])`,'g'),(m,a,b)=>a+(b?b+'־':'')+'X');return s};

@@ -330,7 +330,15 @@ function checkView(id){
     if(g){const n=g.dataset.chkgate,v=val('g'+n);if(v==null)return;const ok=+v===K0.gates[n].a;$('#gr'+n).textContent=ok?`נכון. פתחו את מעטפה ${n}.`:'עוד לא. חזרו למסמכים.';$('#gr'+n).className='chk-r '+(ok?'ok':'no');sfx(ok?'sting':'buzz');return}
     if(ev.target.closest('[data-chkacc]')){const w=val('who'),y=val('why'),h=val('how');if(!w||!y||!h){$('#ar').textContent='צריך לבחור חשוד, מניע ושיטה.';return}
       const code=K.S[w]+K.W.find(x=>x.id===y).v+K.Hw.find(x=>x.id===h).v,t=K.keyRows.find(r=>r[0]===code)[1],ok=t.startsWith('הכרעה');if(!ok)wrong++;
-      $('#ar').innerHTML=`<b dir="ltr">${code}</b> · ${t}${wrong&&!ok?` <small>(ניסיונות שגויים: ${wrong})</small>`:''}`;$('#ar').className='chk-r '+(ok?'ok':'no');sfx(ok?'sting':'buzz')}
+      $('#ar').innerHTML=`<b dir="ltr">${code}</b> · ${t}${wrong&&!ok?` <small>(ניסיונות שגויים: ${wrong})</small>`:''}`;$('#ar').className='chk-r '+(ok?'ok':'no');sfx(ok?'sting':'buzz');
+      if(ok&&!$('#chkSum')){const p=K0.people.find(x=>x.id===K0.sol.who),why=K0.acc.why.find(x=>x[0]===K0.sol.why)[1],how=K0.acc.how.find(x=>x[0]===K0.sol.how)[1];
+        $('#ar').insertAdjacentHTML('afterend',`<button class="pri" id="chkSumBtn">קריאת סיכום התיק</button><article class="paper" id="chkSum" hidden style="max-height:none;margin-top:14px">
+        <div class="hd"><div><div class="meta">תיק ${K0.no} · מספר פתיחה ${K.UNLOCK}</div><h2>${K0.sol.title}</h2></div><span class="stamp">נסגר</span></div>
+        <div style="display:flex;gap:14px;align-items:center;margin-bottom:12px">${K0.photos?`<img src="img/${K0.id}-${p.id}.jpg" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:4px">`:''}<div><b style="font-size:22px">${p.name}</b><br>${p.role}<br><b>למה:</b> ${why}<br><b>איך:</b> ${how}</div></div>
+        <h3>הראיות</h3><ul>${K0.acc.ev.filter(x=>x[2]).map(x=>`<li>${x[1]}</li>`).join('')}</ul>
+        <h3>האליבי של כל אחד</h3>${K0.sol.alibi}${K0.sol.broken?`<p><b>${p.name}: האליבי נשבר.</b> ${K0.sol.broken}</p>`:''}
+        <h3>ההודאה · ${K0.sol.date}</h3>${K0.sol.conf.map(x=>`<p><i>${x}</i></p>`).join('')}${K0.sol.epi?`<p class="tip"><b>סוף הסיפור.</b> ${K0.sol.epi}</p>`:''}</article>`);
+        $('#chkSumBtn').onclick=()=>{$('#chkSum').hidden=false;$('#chkSumBtn').remove()}}}
   };
 }
 const chkM=location.hash.match(/^#check\/(\w+)/);
