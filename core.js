@@ -1,3 +1,4 @@
+/* © 2026 TechByNoam (Noam Edery). All rights reserved. */
 /* ליבה משותפת: פונקציות עזר ורשימת התיקים */
 window.CASES=[];
 window.CUR={pins:[]};

@@ -1,11 +1,20 @@
 <!DOCTYPE html>
+<!-- © 2026 TechByNoam (Noam Edery). All rights reserved. Unauthorized copying, distribution or reuse of this code, story content or images is prohibited. -->
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ארכיון התיקים</title>
+<title>ארכיון התיקים · TechByNoam</title>
 <meta name="claude:search" content="משחק חקירה משטרתית בדפדפן בעברית עם ארכיון של כמה תיקים בדיוניים: משחק כדורגל שנמכר, דליפת קוד בסטארטאפ ורצח בחדר בריחה. השחקן בוחר תיק ודרגת קושי, פותח מעטפות ראיות, צופה בחקירות, מצמיד עובדות לציר זמן, מגלה פריצות דרך תחת שעון מעצר ומגיש כתב אישום. מראה נואר של חדר חקירות עם סאונד אווירה.">
 <link rel="manifest" href="manifest.json">
+<meta name="author" content="נועם אדרי · TechByNoam">
+<meta name="copyright" content="© 2026 TechByNoam · נועם אדרי. כל הזכויות שמורות.">
+<meta name="description" content="ארכיון התיקים: משחק חקירה משטרתית בדפדפן, מבית TechByNoam.">
+<meta property="og:title" content="ארכיון התיקים · TechByNoam">
+<meta property="og:description" content="חמישה תיקים. אף אחד מהם לא פשוט. משחק חקירה משטרתית בדפדפן.">
+<meta property="og:image" content="https://cases.techbynoam.com/img/cover-live.jpg">
+<meta property="og:url" content="https://cases.techbynoam.com/">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#0b0d0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -31,6 +40,14 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
 @keyframes flick{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.4}94%{opacity:1}96%{opacity:.6}97%{opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tbn{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px}
+.tbn a{display:inline-flex;align-items:center;gap:8px;color:#f3efe6;text-decoration:none;direction:ltr;font:800 15px/1 "Courier New",monospace;letter-spacing:.04em}
+.tbn a i{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;background:var(--red);color:#fff;font:900 13px/1 Assistant,sans-serif;font-style:normal}
+.tbn a b{font-weight:400;opacity:.7}.tbn small{color:var(--mut);font-size:12px}
+.copy{border-top:1px solid var(--line);margin-top:8px;padding:18px 0 28px;color:var(--mut);font-size:13px;line-height:1.6}
+.copy p{margin:0 0 6px}.copy a{color:#f3efe6}
+.copy .sig{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#d8d2c4;font-weight:700}
+.hud .tbnmini{direction:ltr;font:700 11px "Courier New",monospace;color:var(--mut);text-decoration:none;opacity:.8}
 </style>
 </head>
 <body>
@@ -273,11 +290,17 @@ background:none;border:0;color:var(--mut);padding:6px 4px;min-height:40px;font-s
 </style>
 
 <section id="lobby" hidden><div class="wrap">
+ <div class="tbn"><a href="https://techbynoam.com" target="_blank" rel="noopener" aria-label="TechByNoam"><i>TN</i>Tech<b>By</b>Noam</a><small>מציגים: ארכיון התיקים</small></div>
  <header class="lhead"><div class="k">משטרה בדיונית · ארכיון תיקים פתוחים</div><h1>חמישה תיקים. אף אחד מהם לא פשוט.</h1>
  <p>בכל תיק יש חשודים, מסמכים, חקירות וטעויות קטנות שמישהו השאיר מאחור. בחרו תיק ודרגת קושי, ופצחו אותו לפני שזמן המעצר נגמר.</p>
  <div class="row"><button class="sndBtn" aria-pressed="false">סאונד: כבוי</button></div></header>
  <div id="cases"></div>
- <footer class="foot" style="padding-inline:0"><span>כל השמות, החברות, המועדונים והאירועים בתיקים בדיוניים.</span></footer>
+ <footer class="copy">
+  <div class="sig"><span dir="ltr">© 2026 <a href="https://techbynoam.com" target="_blank" rel="noopener">TechByNoam</a></span> · נועם אדרי. כל הזכויות שמורות.</div>
+  <p>הסיפורים, התיקים, הדמויות, התמונות, העיצוב והקוד של המשחק הם יצירה מקורית של TechByNoam. אין להעתיק, לשכפל, להפיץ, למכור או לפרסם אותם, כולם או חלק מהם, ללא אישור מראש ובכתב.</p>
+  <p>כל השמות, החברות, המועדונים והאירועים בתיקים בדיוניים. כל דמיון לאנשים או לאירועים אמיתיים מקרי בהחלט. תמונות הדמויות נוצרו בבינה מלאכותית ואינן של אנשים אמיתיים.</p>
+  <p>יצירת קשר: <a href="mailto:techbynoam@gmail.com" dir="ltr">techbynoam@gmail.com</a></p>
+ </footer>
 </div></section>
 
 <section id="intro" hidden>
@@ -298,7 +321,7 @@ background:none;border:0;color:var(--mut);padding:6px 4px;min-height:40px;font-s
  <nav class="wrap tabs" id="tabs" role="tablist" aria-label="אזורי החקירה"></nav>
 </header>
 <main class="wrap" id="main"></main>
-<footer class="wrap foot"><span>כל השמות והאירועים בתיק בדיוניים.</span><button data-lobby>חזרה לארכיון</button></footer>
+<footer class="wrap foot"><span>כל השמות והאירועים בתיק בדיוניים. <span dir="ltr">© 2026 TechByNoam</span> · כל הזכויות שמורות.</span><button data-lobby>חזרה לארכיון</button></footer>
 </div>
 
 <dialog id="dlg"></dialog><dialog id="brk"></dialog><dialog id="zm" aria-label="הגדלת ראיה"></dialog>

@@ -1,3 +1,4 @@
+/* © 2026 TechByNoam (Noam Edery). All rights reserved. */
 /* תיק 1107: היהלום שנחת */
 (()=>{
 const COVER=`<svg viewBox="0 0 640 360" aria-hidden="true">

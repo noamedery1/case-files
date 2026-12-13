@@ -1,3 +1,4 @@
+/* © 2026 TechByNoam (Noam Edery). All rights reserved. */
 {
 const $=s=>document.querySelector(s);
 const KEY='casefiles-v3';

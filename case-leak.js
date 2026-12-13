@@ -1,3 +1,4 @@
+/* © 2026 TechByNoam (Noam Edery). All rights reserved. */
 /* תיק 0729: הדליפה */
 (()=>{
 const COVER=`<svg viewBox="0 0 640 360" aria-hidden="true">

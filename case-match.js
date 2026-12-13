@@ -1,3 +1,4 @@
+/* © 2026 TechByNoam (Noam Edery). All rights reserved. */
 /* תיק 0314: המשחק שנמכר */
 (()=>{
 const CCTV=`<svg viewBox="0 0 400 260" role="img" aria-label="צילום מצלמת אבטחה: אדם בקפוצ׳ון ליד דלפק הקיוסק, על השרוול טלאי עם מספר 4">
