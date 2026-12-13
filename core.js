@@ -51,3 +51,6 @@ window.camFrame=(inner,label,stamp,aria)=>`<svg viewBox="0 0 400 260" role="img"
 <g style="filter:blur(.6px)">${inner}</g><rect width="400" height="260" fill="url(#sl${label.length})"/><rect width="400" height="260" fill="url(#vg${label.length})"/>
 <text x="10" y="20" font-family="monospace" font-size="13" fill="#fff" direction="ltr">${label}</text>
 <text x="390" y="250" font-family="monospace" font-size="13" fill="#fff" text-anchor="end" direction="ltr">${stamp}</text><circle cx="380" cy="16" r="5" fill="#e33"/></svg>`;
+
+/* תמונת ראיה */
+window.EV=(src,alt,stamp)=>`<figure class="evph"><img src="${src}" alt="${alt}" loading="lazy">${stamp?`<figcaption>${stamp}</figcaption>`:''}</figure>`;

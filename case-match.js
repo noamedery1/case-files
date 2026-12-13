@@ -16,19 +16,18 @@ const CCTV=`<svg viewBox="0 0 400 260" role="img" aria-label="צילום מצל�
 <rect width="400" height="260" fill="url(#sl)"/><rect width="400" height="260" fill="url(#vg)"/>
 <text x="10" y="20" font-family="monospace" font-size="13" fill="#fff" direction="ltr">CAM 02</text>
 <text x="390" y="250" font-family="monospace" font-size="13" fill="#fff" text-anchor="end" direction="ltr">11/02/2026 21:47:12</text><circle cx="380" cy="16" r="5" fill="#e33"/></svg>`;
-const MAP=`<svg viewBox="0 0 400 420" role="img" aria-label="מפת אזור: מתקן האימונים בנמל הצפון, טירת כרמל וחדרה">
-<rect width="400" height="420" fill="#e9e1cd"/>
-<path d="M0 0 L120 0 Q90 60 118 120 Q150 190 150 260 Q150 340 170 420 L0 420Z" fill="#a9c7d6"/>
-<text x="40" y="210" font-family="Assistant" font-size="16" fill="#4a6a7a">הים התיכון</text>
-<path d="M200 0 L230 120 L262 250 L300 420" stroke="#c5a96a" stroke-width="8" fill="none"/>
-<g font-family="Assistant" font-size="15" fill="#1d1a16">
-<circle cx="160" cy="40" r="9" fill="#c8102e"/><text x="176" y="45">מתקן האימונים, נמל הצפון</text>
-<circle cx="176" cy="112" r="7" fill="#1d1a16"/><text x="190" y="117">טירת כרמל (ביתו של ניר)</text>
-<circle cx="214" cy="356" r="9" fill="#c8102e"/><text x="230" y="352">חדרה: ביתו של עומר</text>
-<circle cx="236" cy="384" r="6" fill="#e0a526" stroke="#1d1a16"/><text x="250" y="396">קיוסק ״המרכז״, רחוב הגבורים 12</text></g>
-<path d="M164 52 Q230 200 212 342" stroke="#1d1a16" stroke-dasharray="6 6" stroke-width="2" fill="none"/>
-<rect x="206" y="186" width="130" height="30" rx="6" fill="#1d1a16"/><text x="271" y="206" font-family="Assistant" font-size="14" fill="#f7f2e6" text-anchor="middle">כ־50 ק״מ · 45 דק׳ נסיעה</text>
-<text x="390" y="410" font-family="Assistant" font-size="13" fill="#5d5850" text-anchor="end">רחובות (ביתו של השופט): כ־80 ק״מ דרומה ↓</text></svg>`;
+const MAP=`<figure class="evph mapph"><img src="img/ev-match-map.jpg" alt="צילום לוויין של רצועת החוף עם סימון מתקן האימונים בנמל הצפון, טירת כרמל וחדרה">
+<span class="pin" style="left:31%;top:21%">מתקן האימונים</span>
+<span class="pin" style="left:44%;top:46%">טירת כרמל</span>
+<span class="pin" style="left:54%;top:79%">חדרה</span>
+<span class="pin k" style="left:61%;top:91%">הקיוסק</span></figure>
+<table><tr><th>נקודה</th><th>פרטים</th></tr>
+<tr><td>מתקן האימונים</td><td>נמל הצפון. שם התקיימה ישיבת הווידאו</td></tr>
+<tr><td>טירת כרמל</td><td>ביתו של ניר אלון</td></tr>
+<tr><td>חדרה</td><td>ביתו של עומר לוי</td></tr>
+<tr><td>הקיוסק (צהוב)</td><td>קיוסק ״המרכז״, רחוב הגבורים 12, חדרה</td></tr>
+<tr><td>מרחק</td><td>מהמתקן לחדרה: כ־50 ק״מ, 45 דקות נסיעה</td></tr>
+<tr><td>רחובות</td><td>ביתו של השופט, כ־80 ק״מ דרומה מחדרה</td></tr></table>`;
 
 const people=[
   {id:'omer',sus:1,name:'עומר לוי',role:'קפטן ובלם, מספר 4 · בן 31 · גר בחדרה',f:{skin:'#c98e66',hair:'#1d1410',style:'short',beard:1,shirt:'#c8102e',acc:'arm patch',mood:'hard'}},
@@ -178,7 +177,7 @@ const docs=[
 <tr><td>6 אליה מימון</td><td>נוכח</td></tr><tr><td>10 שחר ברק</td><td>נוכח</td></tr><tr><td>9 מאור דהן</td><td>נוכח</td></tr>
 <tr><td>7 עידן גולן</td><td>נוכח</td></tr><tr><td>11 לירן אוחיון</td><td>נוכח</td></tr><tr><td>19 בן טל</td><td>נוכח</td></tr></table>
 <p>הישיבה נמשכה עד 22:00 בלי הפסקה, והמאמן הנחה אותה מתחילתה ועד סופה.<br>שלמה גבאי, מנהל הקבוצה</p>`},
-{id:'d14',env:3,title:'מצלמת אבטחה: קיוסק ״המרכז״',kind:'ראיה מצולמת',body:()=>`${CCTV}
+{id:'d14',env:3,title:'מצלמת אבטחה: קיוסק ״המרכז״',kind:'ראיה מצולמת',body:()=>`${EV('img/ev-match-cctv.jpg','צילום מצלמת אבטחה: אדם בקפוצ׳ון ליד דלפק הקיוסק, על השרוול טלאי עם מספר 4','CAM 02 · 11/02/2026 21:47:12')}
 <p><b>${F('c1','11.2.2026, 21:47:12')}</b> · קיוסק ״המרכז״, רחוב הגבורים 12, חדרה · מצלמה 2.</p>
 <p>אדם בקפוצ׳ון כהה ליד הקופה, באמצע מילוי טופס הימור. פניו מוסתרות. על השרוול השמאלי טלאי לבן עם פס אדום ומספר.</p>
 <p><b>עדות בעל הקיוסק:</b> ״הוא עמד אצלי כמעט חצי שעה. כל פעם תעודה אחרת וטופס אחר, ושילם במזומן, הכול בשטרות של מאתיים. הוא לא הוריד את הכובע, והיה גבוה ורחב, כמו ספורטאי.״</p>
@@ -227,7 +226,7 @@ const conf=[
  'הדבר היחיד שלא תכננתי זה ניר. הילד הזה לא ישן שלושה לילות בגלל שער שהוא חושב שהוא אשם בו.״'
 ];
 
-CASES.push({photos:true,id:'match',no:'0314',title:'המשחק שנמכר',genre:'כדורגל · מכירת משחק',diff:1,
+CASES.push({photos:true,coverImg:'img/cover-match.jpg',id:'match',no:'0314',title:'המשחק שנמכר',genre:'כדורגל · מכירת משחק',diff:1,
  blurb:'הקבוצה השנייה בטבלה מפסידה 0:3 בבית לקבוצה מהתחתית. שלושה ימים קודם מישהו הימר על כל מה שיקרה במגרש. מאמן, שופט, קפטן ושוער.',
  cover:`<svg viewBox="0 0 800 420" role="img" aria-label="אצטדיון בלילה גשום, לוח התוצאות מראה 0:3">
     <defs>

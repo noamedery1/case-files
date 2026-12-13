@@ -74,10 +74,10 @@ function lobby(){
   $('#cases').innerHTML=CASES.map((c,i)=>{const s=G.cases[c.id];
     const st=!s?'תיק פתוח, טרם נחקר':s.result?(s.result.who===c.sol.who?`פוענח · ${s.result.score} נקודות`:'נסגר בלי הרשעה'):`בחקירה · ${s.read.length}/${c.docs.length} מסמכים · ${MODES[s.mode].n}`;
     return `<article class="folder" style="--r:${['-1.2deg','.9deg','-.6deg'][i%3]}">
-     <div class="cover">${c.cover}${s&&s.result&&s.result.who===c.sol.who?'<span class="cstamp">פוענח</span>':''}</div>
+     <div class="cover">${c.coverImg?`<img src="${c.coverImg}" alt="" loading="lazy">`:c.cover}${s&&s.result&&s.result.who===c.sol.who?'<span class="cstamp">פוענח</span>':''}</div>
      <div class="fb"><div class="fno">תיק ${c.no} · ${c.genre}</div><h2>${c.title}</h2>
      <div class="diff" aria-label="רמת קושי: ${DIFF[c.diff]}">${[1,2,3].map(n=>`<i class="${n<=c.diff?'on':''}"></i>`).join('')}<span>${DIFF[c.diff]}</span></div>
-     <p>${c.blurb}</p><div class="fst">${st}</div>
+     <p>${c.blurb}</p><div class="fst">${st}</div>${s&&!s.result?`<div class="prog" aria-label="התקדמות"><i style="width:${Math.round(100*(s.read.length+s.ins.length)/(c.docs.length+c.ins.length))}%"></i></div>`:''}
      <div class="fact">${s?`<button class="pri" data-open="${c.id}">${s.result?'לצפות בסגירה':'המשך חקירה'}</button><button data-restart="${c.id}">פתיחה מחדש</button>`:`<button class="pri" data-open="${c.id}">פתיחת התיק</button>`}</div></div></article>`}).join('');
 }
 function chooseMode(id){
@@ -98,7 +98,7 @@ function openCase(id){
 
 /* ---------- פתיח ---------- */
 function intro(){
-  show('intro');$('#introNo').textContent=`תיק ${C.no} · חסוי`;
+  show('intro');$('#introNo').textContent=`תיק ${C.no} · חסוי`;$('#introBg').src=C.introImg||'img/scene-room.jpg';
   const box=$('#lines');box.innerHTML='';$('#go').classList.remove('show');let alive=true;intro.stop=()=>{alive=false};
   (async()=>{for(const [t,c] of C.intro){if(!alive)return;const p=document.createElement('p');p.className=c;box.appendChild(p);await type(p,t,c==='big'?60:30);if(!alive)return;await new Promise(r=>setTimeout(r,RM?0:500))}if(alive)$('#go').classList.add('show')})();
 }
@@ -264,6 +264,9 @@ function hint(){
 
 /* ---------- אירועים ---------- */
 document.addEventListener('click',e=>{
+  const zi=e.target.closest('figure.evph img');
+  if(zi){const z=$('#zm');z.innerHTML=`<div class="zm"><img src="${zi.getAttribute('src')}" alt="${zi.alt}"><button data-closezm>סגירה</button></div>`;z.showModal();sfx('paper');return}
+  if(e.target.closest('[data-closezm]')||e.target.id==='zm'){$('#zm').close();return}
   const t=e.target.closest('button,mark');if(!t)return;const ds=t.dataset;
   if(ds.open){openCase(ds.open);return}
   if(ds.restart){const b=t;if(!b.dataset.arm){b.dataset.arm=1;const old=b.textContent;b.textContent='לחצו שוב לאישור';setTimeout(()=>{delete b.dataset.arm;b.textContent=old},3000);return}delete G.cases[ds.restart];save();chooseMode(ds.restart);return}

@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ארכיון התיקים</title>
 <meta name="claude:search" content="משחק חקירה משטרתית בדפדפן בעברית עם ארכיון של כמה תיקים בדיוניים: משחק כדורגל שנמכר, דליפת קוד בסטארטאפ ורצח בחדר בריחה. השחקן בוחר תיק ודרגת קושי, פותח מעטפות ראיות, צופה בחקירות, מצמיד עובדות לציר זמן, מגלה פריצות דרך תחת שעון מעצר ומגיש כתב אישום. מראה נואר של חדר חקירות עם סאונד אווירה.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0d0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="תיקים">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800;900&family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +37,10 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 <div class="grain" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div>
 <style>
 #intro{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:#07090a}
-#intro>svg{position:absolute;inset:0;width:100%;height:100%}
+#intro .introbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:flick 9s infinite,drift 30s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+#intro .introshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.35) 45%,rgba(5,6,7,.95) 85%)}
+#intro .introNo{position:absolute;top:18px;inset-inline-end:16px;z-index:3;border:2px solid var(--red);color:#ff4d5e;font-family:Rubik;font-weight:900;padding:2px 12px;transform:rotate(4deg);border-radius:4px;background:rgba(0,0,0,.4)}
 #intro .lamp{transform-origin:600px 0;animation:swing 6s ease-in-out infinite alternate}
 #intro .cone{animation:flick 7s infinite}
 @keyframes swing{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
@@ -238,7 +249,27 @@ mark.f.pulse{animation:pulse .5s}
 .who img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;filter:grayscale(.7)}
 .who label:has(input:checked) img{filter:none}
 .stage .sus img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:contrast(1.15) brightness(.85) sepia(.15);-webkit-mask-image:radial-gradient(ellipse 48% 58% at 50% 42%,#000 50%,transparent 80%);mask-image:radial-gradient(ellipse 48% 58% at 50% 42%,#000 50%,transparent 80%)}
-.back{background:none;border:0;color:var(--mut);padding:6px 4px;min-height:40px;font-size:15px}
+
+.cover img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+figure.evph{margin:0 0 12px;position:relative;border-radius:4px;overflow:hidden;background:#000;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+figure.evph img{display:block;width:100%;height:auto}
+figure.evph figcaption{position:absolute;bottom:0;inset-inline:0;padding:6px 10px;font:13px/1.3 monospace;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));direction:ltr;text-align:right}
+figure.evph::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,rgba(0,0,0,.08) 3px 4px)}
+.zoomable{cursor:zoom-in}
+#lobby{position:relative;isolation:isolate}
+#lobby::before{content:"";position:absolute;inset:0 0 auto 0;height:min(70vh,620px);z-index:-1;background:linear-gradient(180deg,rgba(11,13,14,.35),var(--bg)),url(img/scene-room.jpg) center 40%/cover;opacity:.55}
+.prog{height:6px;border-radius:3px;background:rgba(0,0,0,.18);overflow:hidden}.prog i{display:block;height:100%;background:var(--red)}
+.ppl .pol{transition:transform .2s}.ppl .pol:hover{transform:rotate(0) scale(1.02);z-index:2}
+
+.mapph .pin{position:absolute;transform:translate(-8px,-50%);direction:ltr;display:flex;align-items:center;gap:6px;font:700 13px/1.2 Assistant,sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000;white-space:nowrap;direction:rtl}
+.mapph .pin::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 0 3px rgba(211,18,44,.35);flex:none}
+.mapph .pin.k::before{background:#ffcf3a}
+.mapph .route{position:absolute;padding:4px 10px;background:rgba(0,0,0,.75);color:#fff;font:700 13px Assistant,sans-serif;border-radius:4px;transform:translate(-50%,-50%);white-space:nowrap}
+@media(max-width:600px){.mapph .pin{font-size:11px}}
+.scan{position:relative;padding:10px;background:#f3eee2;box-shadow:0 8px 20px rgba(0,0,0,.35);transform:rotate(-.8deg);margin:6px 4px 16px}
+.scan::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.25),transparent 60%),repeating-linear-gradient(90deg,rgba(0,0,0,.025) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.scan.blue{background:#1d3a5a}.scan svg{display:block;width:100%;height:auto}
+background:none;border:0;color:var(--mut);padding:6px 4px;min-height:40px;font-size:15px}
 </style>
 
 <section id="lobby" hidden><div class="wrap">
@@ -250,31 +281,7 @@ mark.f.pulse{animation:pulse .5s}
 </div></section>
 
 <section id="intro" hidden>
-<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
- <defs>
-  <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1e20"/><stop offset="1" stop-color="#0c0e0f"/></linearGradient>
-  <linearGradient id="cn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></linearGradient>
-  <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffdf96" stop-opacity=".5"/><stop offset="1" stop-color="#ffdf96" stop-opacity="0"/></radialGradient>
-  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2a30"/><stop offset=".5" stop-color="#0e1518"/><stop offset="1" stop-color="#1a252a"/></linearGradient>
- </defs>
- <rect width="1200" height="800" fill="url(#wl)"/>
- <g stroke="#0a0c0d" stroke-width="2" opacity=".5"><line x1="0" y1="200" x2="1200" y2="200"/><line x1="0" y1="400" x2="1200" y2="400"/><line x1="300" y1="0" x2="300" y2="600"/><line x1="900" y1="0" x2="900" y2="600"/></g>
- <rect x="790" y="120" width="340" height="230" fill="url(#glass)" stroke="#2b3337" stroke-width="10"/>
- <path d="M820 140 L900 140 L840 330 L820 330Z" fill="#fff" opacity=".04"/>
- <circle cx="1060" cy="190" r="3" fill="#d3122c"><animate attributeName="opacity" values="1;.1;1" dur="1.6s" repeatCount="indefinite"/></circle>
- <text x="1046" y="194" fill="#d3122c" font-family="Assistant" font-size="13" text-anchor="end">REC</text>
- <rect x="80" y="160" width="150" height="190" fill="#c4a266" opacity=".12" transform="rotate(-3 155 255)"/>
- <path d="M0 600 L1200 600 L1200 800 L0 800Z" fill="#090b0c"/>
- <g class="lamp"><line x1="600" y1="0" x2="600" y2="250" stroke="#111" stroke-width="4"/>
-  <path class="cone" d="M560 290 L640 290 L1000 760 L200 760Z" fill="url(#cn)"/>
-  <path d="M555 292 Q600 236 645 292Z" fill="#1d2326" stroke="#000"/><ellipse cx="600" cy="292" rx="45" ry="7" fill="#ffe7a8"/></g>
- <ellipse class="cone" cx="600" cy="640" rx="380" ry="70" fill="url(#pool)"/>
- <path d="M220 620 L980 620 L1040 700 L160 700Z" fill="#2a3134"/><path d="M160 700 L1040 700 L1040 716 L160 716Z" fill="#161b1d"/>
- <g transform="rotate(-4 560 650)"><rect x="470" y="618" width="210" height="58" fill="#c4a266"/><rect x="470" y="618" width="210" height="10" fill="#a8884f"/><text x="575" y="660" font-family="Rubik" font-weight="800" font-size="20" fill="#5a1010" text-anchor="middle" id="introNo">תיק · חסוי</text></g>
- <g transform="translate(300 628)"><rect width="110" height="44" rx="4" fill="#111"/><circle cx="30" cy="22" r="12" fill="#2a2a2a" stroke="#555"/><circle cx="80" cy="22" r="12" fill="#2a2a2a" stroke="#555"/><circle cx="96" cy="8" r="3" fill="#d3122c"/></g>
- <g transform="translate(790 624)"><path d="M0 0 L30 0 L27 34 L3 34Z" fill="#ddd"/><path d="M30 8 Q42 12 30 22" stroke="#ddd" stroke-width="3" fill="none"/></g>
- <path d="M520 600 L680 600 L700 430 Q600 400 500 430Z" fill="#050606" opacity=".9"/>
-</svg>
+<img class="introbg" id="introBg" src="img/scene-room.jpg" alt=""><div class="introshade"></div><div class="introNo" id="introNo"></div>
 <button class="skip" id="skipIntro">דילוג</button>
 <div class="cold"><div class="lines" id="lines" aria-live="polite"></div>
  <div class="go" id="go"><button class="pri" id="enterSound">היכנסו לחדר החקירות, עם סאונד</button><button id="enterQuiet">בלי סאונד</button></div></div>
@@ -294,7 +301,7 @@ mark.f.pulse{animation:pulse .5s}
 <footer class="wrap foot"><span>כל השמות והאירועים בתיק בדיוניים.</span><button data-lobby>חזרה לארכיון</button></footer>
 </div>
 
-<dialog id="dlg"></dialog><dialog id="brk"></dialog>
+<dialog id="dlg"></dialog><dialog id="brk"></dialog><dialog id="zm" aria-label="הגדלת ראיה"></dialog>
 <div class="toast" id="toast" role="status"></div><div class="flash" id="flash"></div>
 <script src="core.js"></script>
 <script src="case-match.js"></script>
@@ -303,5 +310,6 @@ mark.f.pulse{animation:pulse .5s}
 <script src="case-diamond.js"></script>
 <script src="case-live.js"></script>
 <script src="engine.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body>
 </html>
