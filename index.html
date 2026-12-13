@@ -49,6 +49,14 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 .copy p{margin:0 0 6px}.copy a{color:#f3efe6}
 .copy .sig{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#d8d2c4;font-weight:700}
 .hud .tbnmini{direction:ltr;font:700 11px "Courier New",monospace;color:var(--mut);text-decoration:none;opacity:.8}
+#check{min-height:100svh;padding-block:20px 40px}
+.chk h1{font:800 clamp(26px,5vw,40px)/1.1 Rubik,sans-serif;margin:6px 0 8px}.chk .k{color:var(--red);font-weight:700;margin-top:14px}.chk .mut{color:var(--mut)}
+.chk-b{background:var(--steel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:16px}
+.chk-b h3{font:700 20px Rubik,sans-serif;margin:0 0 6px}.chk-b h4{margin:14px 0 6px;color:var(--lamp)}
+.chk-o{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:6px;cursor:pointer;min-height:44px}.chk-o:hover{background:rgba(255,255,255,.05)}
+.chk-o input{margin-top:4px;accent-color:var(--red);width:18px;height:18px;flex:none}
+.chk-b .pri{margin-top:10px}.chk-r{margin:12px 0 0;font-weight:700;min-height:1.4em}.chk-r.ok{color:#6fd48a}.chk-r.no{color:#ff8a8a}
+.chk .back{color:var(--mut);text-decoration:none}
 </style>
 </head>
 <body>
@@ -311,6 +319,7 @@ background:none;border:0;color:var(--mut);padding:6px 4px;min-height:40px;font-s
  <div class="go" id="go"><button class="pri" id="enterSound">היכנסו לחדר החקירות, עם סאונד</button><button id="enterQuiet">בלי סאונד</button></div></div>
 </section>
 
+<section id="check" hidden></section>
 <div id="app" hidden>
 <header class="hud"><div class="wrap">
  <div class="brand"><button class="back" data-lobby>→ ארכיון</button><b id="caseNo">תיק</b><small id="caseUnit"></small></div>

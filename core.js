@@ -55,3 +55,45 @@ window.camFrame=(inner,label,stamp,aria)=>`<svg viewBox="0 0 400 260" role="img"
 
 /* תמונת ראיה */
 window.EV=(src,alt,stamp)=>`<figure class="evph"><img src="${src}" alt="${alt}" loading="lazy">${stamp?`<figcaption>${stamp}</figcaption>`:''}</figure>`;
+
+/* קודים לערכת ההדפסה ולבדיקה באתר: דטרמיניסטיים לפי מזהה התיק */
+window.caseCodes=function(C){
+const letters=['א','ב','ג','ד','ה','ו'];
+/* deterministic random, seeded by case id */
+let seed=[...('casefiles-'+C.id)].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7);
+const rnd=()=>{seed=(seed+0x6D2B79F5)>>>0;let t=seed;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(lo,hi,used)=>{let v;do{v=lo+Math.floor(rnd()*(hi-lo+1))}while(used.has(v));used.add(v);return v};
+
+/* codes */
+const sus=C.people.filter(p=>p.sus);
+let S,W,Hw,sums;
+for(;;){
+  const u1=new Set(),u2=new Set(),u3=new Set();
+  S=Object.fromEntries(sus.map(p=>[p.id,pick(101,899,u1)]));
+  W=shuffle(C.acc.why).map(([id,t],i)=>({id,t,l:letters[i],v:pick(11,98,u2)}));
+  Hw=shuffle(C.acc.how).map(([id,t],i)=>({id,t,l:letters[i],v:pick(11,98,u3)}));
+  sums=new Map();let ok=true;
+  for(const p of sus)for(const w of W)for(const h of Hw){const k=S[p.id]+w.v+h.v;if(sums.has(k)){ok=false;break}sums.set(k,[p.id,w.id,h.id])}
+  if(ok)break;
+}
+const UNLOCK=pick(2000,9899,new Set());
+const keyRows=[];
+for(const [k,[p,w,h]] of sums){
+  const okP=p===C.sol.who,okW=w===C.sol.why,okH=h===C.sol.how;let t;
+  if(okP&&okW&&okH)t=`הכרעה נכונה. מספר הפתיחה: ${UNLOCK}`;
+  else if(!okP)t='החשוד לא נכון. בדקו שוב את האליבי.';
+  else if(!okW&&!okH)t='החשוד נכון. המניע והשיטה לא.';
+  else if(!okW)t='החשוד והשיטה נכונים. המניע לא.';
+  else t='החשוד והמניע נכונים. השיטה לא.';
+  keyRows.push([k,t]);
+}
+const used=new Set(sums.keys());
+const gateCodes={};
+for(const g of Object.keys(C.gates)){
+  gateCodes[g]=shuffle(C.gates[g].o.map((o,i)=>i)).map(i=>{const c=pick(120,990,used);keyRows.push([c,i===C.gates[g].a?`נכון. פתחו את מעטפה ${g}.`:'עוד לא. חזרו למסמכים.']);return {i,c,t:C.gates[g].o[i]}});
+}
+keyRows.sort((a,b)=>a[0]-b[0]);
+
+return {S,W,Hw,UNLOCK,gateCodes,keyRows,sums};
+};

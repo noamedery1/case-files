@@ -62,7 +62,7 @@ function type(el,html,speed=22){
 }
 
 /* ---------- מעבר בין מסכים ---------- */
-function show(view){['lobby','intro','app'].forEach(v=>$('#'+v).hidden=v!==view);window.scrollTo(0,0)}
+function show(view){['lobby','intro','app','check'].forEach(v=>$('#'+v).hidden=v!==view);window.scrollTo(0,0)}
 function loadCase(id){
   C=CASES.find(c=>c.id===id);S=G.cases[id];G.cur=id;window.CUR=S;save();
   document.body.classList.toggle('hide-marks',S.mode==='chief');
@@ -71,6 +71,7 @@ function loadCase(id){
 
 /* ---------- ארכיון ---------- */
 function lobby(){
+  if(location.hash.startsWith('#check'))history.replaceState(null,'',location.pathname+location.search);
   G.cur=null;save();show('lobby');
   $('#cases').innerHTML=CASES.map((c,i)=>{const s=G.cases[c.id];
     const st=!s?'תיק פתוח, טרם נחקר':s.result?(s.result.who===c.sol.who?`פוענח · ${s.result.score} נקודות`:'נסגר בלי הרשעה'):`בחקירה · ${s.read.length}/${c.docs.length} מסמכים · ${MODES[s.mode].n}`;
@@ -312,5 +313,28 @@ document.addEventListener('submit',e=>{
 
 /* ---------- הפעלה ---------- */
 G.snd=false;
-if(G.cur&&G.cases[G.cur]&&CASES.find(c=>c.id===G.cur)){openCase(G.cur)}else lobby();
+/* בדיקת פתרון לערכת ההדפסה: #check/<case> */
+function checkView(id){
+  const K0=CASES.find(c=>c.id===id);if(!K0){lobby();return}
+  const K=caseCodes(K0),sus=K0.people.filter(p=>p.sus);let wrong=0;
+  const radios=(name,items)=>items.map(([v,t],i)=>`<label class="chk-o"><input type="radio" name="${name}" value="${v}"><span>${t}</span></label>`).join('');
+  const gates=Object.keys(K0.gates).map(g=>`<div class="chk-b"><h3>שער: לפני מעטפה ${g}</h3><p>${K0.gates[g].q}</p>${radios('g'+g,K.gateCodes[g].map(x=>[x.i,x.t]))}<button class="pri" data-chkgate="${g}">בדיקה</button><p class="chk-r" id="gr${g}" aria-live="polite"></p></div>`).join('');
+  $('#check').innerHTML=`<div class="wrap chk"><button class="back" data-lobby>→ ארכיון</button><div class="k">תיק ${K0.no} · ערכת הדפסה</div><h1>${K0.title}: בדיקה</h1>
+  <p class="mut">בודקים כאן תשובה בלי לראות את הפתרון. כל כתב אישום שגוי: −15 נקודות.</p>${gates}
+  <div class="chk-b"><h3>כתב אישום</h3><h4>מי</h4>${radios('who',sus.map(p=>[p.id,`<b dir="ltr">${K.S[p.id]}</b> ${p.name}`]))}
+  <h4>למה</h4>${radios('why',K.W.map(w=>[w.id,`<b>${w.l}</b> ${w.t}`]))}<h4>איך</h4>${radios('how',K.Hw.map(h=>[h.id,`<b>${h.l}</b> ${h.t}`]))}
+  <button class="pri" data-chkacc>הגשת כתב אישום</button><p class="chk-r" id="ar" aria-live="polite"></p></div></div>`;
+  show('check');
+  $('#check').onclick=ev=>{
+    const g=ev.target.closest('[data-chkgate]');const val=n=>($(`#check input[name="${n}"]:checked`)||{}).value;
+    if(g){const n=g.dataset.chkgate,v=val('g'+n);if(v==null)return;const ok=+v===K0.gates[n].a;$('#gr'+n).textContent=ok?`נכון. פתחו את מעטפה ${n}.`:'עוד לא. חזרו למסמכים.';$('#gr'+n).className='chk-r '+(ok?'ok':'no');sfx(ok?'sting':'buzz');return}
+    if(ev.target.closest('[data-chkacc]')){const w=val('who'),y=val('why'),h=val('how');if(!w||!y||!h){$('#ar').textContent='צריך לבחור חשוד, מניע ושיטה.';return}
+      const code=K.S[w]+K.W.find(x=>x.id===y).v+K.Hw.find(x=>x.id===h).v,t=K.keyRows.find(r=>r[0]===code)[1],ok=t.startsWith('הכרעה');if(!ok)wrong++;
+      $('#ar').innerHTML=`<b dir="ltr">${code}</b> · ${t}${wrong&&!ok?` <small>(ניסיונות שגויים: ${wrong})</small>`:''}`;$('#ar').className='chk-r '+(ok?'ok':'no');sfx(ok?'sting':'buzz')}
+  };
+}
+const chkM=location.hash.match(/^#check\/(\w+)/);
+if(chkM)checkView(chkM[1]);
+else if(G.cur&&G.cases[G.cur]&&CASES.find(c=>c.id===G.cur)){openCase(G.cur)}else lobby();
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#check\/(\w+)/);if(m)checkView(m[1])});
 }
