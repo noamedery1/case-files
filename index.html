@@ -59,6 +59,10 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 .chk .back{color:var(--mut);text-decoration:none}
 a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid #8b8478;color:var(--pink);text-decoration:none;font:700 16px Assistant,sans-serif;background:transparent}
 a.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.help ol{padding-inline-start:22px;margin:8px 0 14px}.help li{margin-bottom:9px}.help li b{font-family:Rubik,sans-serif}
+.help h3{font:800 19px Rubik,sans-serif;margin:16px 0 6px}
+.help table{font-size:15px}
+.lhead .row{display:flex;gap:10px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -304,7 +308,7 @@ background:none;border:0;color:var(--mut);padding:6px 4px;min-height:40px;font-s
  <div class="tbn"><a href="https://techbynoam.com" target="_blank" rel="noopener" aria-label="TechByNoam"><img src="img/logo-mark.png" alt="" width="34" height="31"><span>Tech<b>By</b>Noam</span></a><small>מציגים: ארכיון התיקים</small></div>
  <header class="lhead"><div class="k">משטרה בדיונית · ארכיון תיקים פתוחים</div><h1>חמישה תיקים. אף אחד מהם לא פשוט.</h1>
  <p>בכל תיק יש חשודים, מסמכים, חקירות וטעויות קטנות שמישהו השאיר מאחור. בחרו תיק ודרגת קושי, ופצחו אותו לפני שזמן המעצר נגמר.</p>
- <div class="row"><button class="sndBtn" aria-pressed="false">סאונד: כבוי</button></div></header>
+ <div class="row"><button class="pri" data-help>איך משחקים?</button><button class="sndBtn" aria-pressed="false">סאונד: כבוי</button></div></header>
  <div id="cases"></div>
  <footer class="copy">
   <div class="sig"><span dir="ltr">© 2026 <a href="https://techbynoam.com" target="_blank" rel="noopener">TechByNoam</a></span> · נועם אדרי. כל הזכויות שמורות.</div>

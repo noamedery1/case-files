@@ -80,6 +80,26 @@ function printDlg(id){
   <p class="tip">הדפיסו דף טיוטה לכל שחקן. מי שמסדר את הדפים עוצר בדף "עצרו" ולא מסתכל על מה שאחריו. בסוף בודקים את הפתרון במפתח הקודים או באתר.</p></article>`;
   dlg.showModal();sfx('paper');
 }
+function helpDlg(){
+  dlg.innerHTML=`<article class="paper help"><button class="x" data-close>סגירה</button><div class="hd"><div><div class="meta">ארכיון התיקים · מדריך קצר</div><h2>איך משחקים</h2></div><span class="stamp">חובה לקרוא</span></div>
+  <p>אתם חוקרים ביחידה משטרתית. בכל תיק קרה משהו: משחק נמכר, קוד דלף, מישהו מת. המטרה: להבין <b>מי</b> עשה את זה, <b>למה</b> ו<b>איך</b>, ולהוכיח את זה בראיות, לפני שזמן המעצר נגמר.</p>
+  <ol>
+   <li><b>בוחרים תיק ודרגת קושי.</b> טירון (72 שעות מעצר), בלש (48) או מפקח (36, בלי הדגשות, וניקוד מוכפל).</li>
+   <li><b>שולחן הראיות.</b> המסמכים מחולקים לשלוש מעטפות: דוחות, כתבות, הודעות, צילומי מצלמות וחקירות. כל מסמך שפותחים עולה זמן מעצר, אז כדאי לבחור בתבונה.</li>
+   <li><b>חקירות.</b> נכנסים לחדר החקירות ושומעים את הנחקר עונה. שימו לב למה שאומרים, וגם למה שלא מתיישב עם מסמכים אחרים.</li>
+   <li><b>מסמנים עובדות.</b> משפטים מודגשים במסמך הם עובדות. לוחצים עליהן כדי להצמיד אותן ל<b>ציר הזמן</b>. בדרגת מפקח הן לא מודגשות, וצריך למצוא אותן לבד.</li>
+   <li><b>פריצות דרך.</b> כשמצמידים שתי עובדות שקשורות זו לזו, נפתחת פריצת דרך שמסבירה מה גיליתם. זה הסימן שאתם בכיוון.</li>
+   <li><b>דפי שער.</b> כדי לפתוח את המעטפה הבאה צריך לענות נכון על שאלה. תשובה שגויה עולה שעה.</li>
+   <li><b>תקועים?</b> כפתור "רמז" למעלה נותן כיוון, במחיר של זמן מעצר ונקודות.</li>
+   <li><b>כתב אישום.</b> כשאתם בטוחים: בוחרים חשוד, מניע, שיטה ועד שלוש ראיות. אחר כך מקבלים ציון ואת הסיפור המלא.</li>
+  </ol>
+  <h3>ניקוד</h3>
+  <table><tr><th>חשוד נכון</th><td>40</td></tr><tr><th>מניע נכון</th><td>20</td></tr><tr><th>שיטה נכונה</th><td>20</td></tr><tr><th>ראיות טובות</th><td>עד 20</td></tr><tr><th>רמז, ניסיון חוזר או זמן שנגמר</th><td>מורידים נקודות</td></tr></table>
+  <h3>טוב לדעת</h3>
+  <p>ההתקדמות נשמרת בדפדפן שלכם, אז אפשר לעצור ולחזור. כל חבר משחק במכשיר שלו בקצב שלו. רוצים לשחק סביב שולחן? בכל תיק יש כפתור <b>"להדפסה"</b> עם חוברת מלאה, בלי מנחה.</p>
+  <p style="margin-top:14px"><button class="pri" data-close>יאללה, לתיקים</button></p></article>`;
+  dlg.showModal();sfx('paper');
+}
 function lobby(){
   if(location.hash.startsWith('#check'))history.replaceState(null,'',location.pathname+location.search);
   G.cur=null;save();show('lobby');
@@ -294,6 +314,7 @@ document.addEventListener('click',e=>{
   if(t.id==='nextQ'){nextQ();return}
   if(t.id==='allQ'){showAll();return}
   if(ds.tab){S.tab=ds.tab;save();render();window.scrollTo({top:0});return}
+  if('help' in ds){helpDlg();return}
   if(ds.print){printDlg(ds.print);return}
   if(ds.doc){openDoc(ds.doc);return}
   if(ds.gate){gate(+ds.gate);return}
