@@ -16,6 +16,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}};
 const M=()=>MODES[S.mode];
 const readCost=()=>Math.max(30,Math.round(M().clock*.55/C.docs.length/5)*5);
 const P=id=>C.people.find(p=>p.id===id);
+const pic=p=>C.photos?`<img src="img/${C.id}-${p.id}.jpg" alt="${p.name}" loading="lazy">`:face(p.f);
 const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),2400)};
 const flash=()=>{if(RM)return;const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
 const fmt=m=>{m=Math.max(0,m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
@@ -133,11 +134,11 @@ function vPeople(){
   const sus=C.people.filter(p=>p.sus);
   return `<section class="view"><h2>לוח החשודים</h2><p class="lead">${sus.length} חשודים. סמנו כל אחד בחותמת ורשמו על הכרטיס שלו מניע ואליבי. הלוח נשמר.</p>
   <div class="cork"><div class="ppl">${sus.map((p,i)=>{const st=S.status[p.id]||'';
-   return `<article class="pol" style="--r:${rot[i%5]}"><div class="ph">${face(p.f)}${st?`<div class="bigstamp"><span class="${st}">${st==='sus'?'חשוד':'נוקה'}</span></div>`:''}</div>
+   return `<article class="pol" style="--r:${rot[i%5]}"><div class="ph">${pic(p)}${st?`<div class="bigstamp"><span class="${st}">${st==='sus'?'חשוד':'נוקה'}</span></div>`:''}</div>
    <h3>${p.name}</h3><div class="r">${p.role}</div>
    <div class="acts"><button data-st="${p.id}:sus">חשוד</button><button data-st="${p.id}:clear">נוקה</button><button data-st="${p.id}:" aria-label="ניקוי חותמת">נקה</button></div>
    <textarea data-note="${p.id}" aria-label="הערות על ${p.name}" placeholder="מניע? אליבי? מי מאשר?"></textarea></article>`}).join('')}</div></div>
-  <h3 style="margin-top:30px;font-size:22px">דמויות נוספות בתיק</h3><div class="minor">${C.people.filter(p=>!p.sus).map(p=>`<div class="mi">${face(p.f)}<div><b>${p.name}</b><span>${p.role}</span></div></div>`).join('')}</div></section>`;
+  <h3 style="margin-top:30px;font-size:22px">דמויות נוספות בתיק</h3><div class="minor">${C.people.filter(p=>!p.sus).map(p=>`<div class="mi">${pic(p)}<div><b>${p.name}</b><span>${p.role}</span></div></div>`).join('')}</div></section>`;
 }
 function vNotes(){
   const list=S.pins.filter(id=>C.facts[id]).sort((a,b)=>C.facts[a][0].localeCompare(C.facts[b][0]));
@@ -152,7 +153,7 @@ function vAccuse(){
   if(S.result)return vResult();
   return `<section class="view"><h2>כתב אישום</h2><p class="lead">${S.env.includes(3)?'בחרו את האשם, את המניע, את השיטה, ובין 3 ל־5 ראיות. כתב אישום שגוי ישחרר את האשם.':'אפשר להגיש כבר עכשיו, אבל רוב הראיות עדיין במעטפות סגורות.'}</p>
   <form class="acc" id="accForm">
-  <fieldset><legend>מי האשם?</legend><div class="who">${C.people.filter(p=>p.sus).map(p=>`<label><input type="radio" name="who" value="${p.id}" required>${face(p.f)}${p.name}</label>`).join('')}</div></fieldset>
+  <fieldset><legend>מי האשם?</legend><div class="who">${C.people.filter(p=>p.sus).map(p=>`<label><input type="radio" name="who" value="${p.id}" required>${pic(p)}${p.name}</label>`).join('')}</div></fieldset>
   <fieldset><legend>למה?</legend>${C.acc.why.map(([v,t])=>`<label class="opt"><input type="radio" name="why" value="${v}" required>${t}</label>`).join('')}</fieldset>
   <fieldset><legend>איך?</legend>${C.acc.how.map(([v,t])=>`<label class="opt"><input type="radio" name="how" value="${v}" required>${t}</label>`).join('')}</fieldset>
   <fieldset><legend>הראיות שמכריעות את התיק (3 עד 5)</legend>${C.acc.ev.map(([v,t])=>`<label class="opt"><input type="checkbox" name="ev" value="${v}">${t}</label>`).join('')}</fieldset>
@@ -206,7 +207,7 @@ let scene=null;
 function openScene(d){
   const first=!S.read.includes(d.id);markRead(d);sfx('lock');
   const p=P(d.who);const rows=d.qa();
-  dlg.innerHTML=`<div class="scene"><div class="stage"><div class="cone"></div><div class="sus">${face(p.f)}</div><div class="tbl"></div>
+  dlg.innerHTML=`<div class="scene"><div class="stage"><div class="cone"></div><div class="sus">${pic(p)}</div><div class="tbl"></div>
    <div class="plate">${p.name}<small>${p.role.split(' · ')[0]}</small></div><div class="rec" id="rec">00:00</div></div>
    <div class="log" id="log" aria-live="polite"></div>
    <div class="ctl"><button class="pri" id="nextQ">השאלה הראשונה</button><button id="allQ">כל הפרוטוקול</button><button data-close>יציאה מהחדר</button></div></div>`;
