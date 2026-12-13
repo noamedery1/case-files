@@ -21,7 +21,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="תיקים">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="img/logo-mark.png" type="image/png" sizes="256x256">
+<link rel="alternate icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800;900&family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -41,9 +42,9 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 @keyframes flick{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.4}94%{opacity:1}96%{opacity:.6}97%{opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .tbn{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px}
-.tbn a{display:inline-flex;align-items:center;gap:8px;color:#f3efe6;text-decoration:none;direction:ltr;font:800 15px/1 "Courier New",monospace;letter-spacing:.04em}
-.tbn a i{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;background:var(--red);color:#fff;font:900 13px/1 Assistant,sans-serif;font-style:normal}
-.tbn a b{font-weight:400;opacity:.7}.tbn small{color:var(--mut);font-size:12px}
+.tbn a{display:inline-flex;align-items:center;gap:8px;color:#f3efe6;text-decoration:none;direction:ltr;font:800 19px/1 Rubik,system-ui,sans-serif;letter-spacing:-.01em}
+.tbn a img{width:34px;height:auto;filter:drop-shadow(0 0 6px rgba(245,135,31,.25))}
+.tbn a b{color:#f5871f;font-weight:900}.tbn small{color:var(--mut);font-size:12px}
 .copy{border-top:1px solid var(--line);margin-top:8px;padding:18px 0 28px;color:var(--mut);font-size:13px;line-height:1.6}
 .copy p{margin:0 0 6px}.copy a{color:#f3efe6}
 .copy .sig{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#d8d2c4;font-weight:700}
@@ -290,7 +291,7 @@ background:none;border:0;color:var(--mut);padding:6px 4px;min-height:40px;font-s
 </style>
 
 <section id="lobby" hidden><div class="wrap">
- <div class="tbn"><a href="https://techbynoam.com" target="_blank" rel="noopener" aria-label="TechByNoam"><i>TN</i>Tech<b>By</b>Noam</a><small>מציגים: ארכיון התיקים</small></div>
+ <div class="tbn"><a href="https://techbynoam.com" target="_blank" rel="noopener" aria-label="TechByNoam"><img src="img/logo-mark.png" alt="" width="34" height="31"><span>Tech<b>By</b>Noam</span></a><small>מציגים: ארכיון התיקים</small></div>
  <header class="lhead"><div class="k">משטרה בדיונית · ארכיון תיקים פתוחים</div><h1>חמישה תיקים. אף אחד מהם לא פשוט.</h1>
  <p>בכל תיק יש חשודים, מסמכים, חקירות וטעויות קטנות שמישהו השאיר מאחור. בחרו תיק ודרגת קושי, ופצחו אותו לפני שזמן המעצר נגמר.</p>
  <div class="row"><button class="sndBtn" aria-pressed="false">סאונד: כבוי</button></div></header>
